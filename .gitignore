@@ -8,7 +8,7 @@ result
 __pycache__/
 *.py[cod]
 *$py.class
-
+sam2_offline
 # C extensions
 *.so
 
