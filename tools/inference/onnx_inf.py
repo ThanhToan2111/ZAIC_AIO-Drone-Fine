@@ -55,7 +55,7 @@ def draw(images, labels, boxes, scores, ratios, paddings, thrh=0.4):
     return result_images
 
 
-def process_image(sess, im_pil, size=640, model_size='s'):
+def process_image(sess, im_pil, size=960, model_size='s'):
     # Resize image while preserving aspect ratio
     resized_im_pil, ratio, pad_w, pad_h = resize_with_aspect_ratio(im_pil, size)
     orig_size = torch.tensor([[resized_im_pil.size[1], resized_im_pil.size[0]]])
@@ -83,7 +83,7 @@ def process_image(sess, im_pil, size=640, model_size='s'):
     print("Image processing complete. Result saved as 'result.jpg'.")
 
 
-def process_video(sess, video_path, size=640, model_size='s'):
+def process_video(sess, video_path, size=960, model_size='s'):
     cap = cv2.VideoCapture(video_path)
 
     # Get video properties

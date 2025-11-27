@@ -18,7 +18,14 @@ from ._solver import BaseSolver
 from .det_engine import train_one_epoch, evaluate
 from ..optim.lr_scheduler import FlatCosineLRScheduler
 
+import torch.multiprocessing as mp
+torch.multiprocessing.set_sharing_strategy('file_system')
 
+try:
+    mp.set_start_method('spawn', force=True)
+except RuntimeError:
+    print(f"Facing error {RuntimeError}, ignoring...")
+    pass
 class DetSolver(BaseSolver):
 
     def fit(self, ):
